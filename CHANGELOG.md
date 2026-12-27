@@ -1,5 +1,12 @@
 # Changelog / 更新日志
 
+## v1.1.6 (2026-12-27)
+
+Community icon request batch — thanks to [@Siyyane](https://github.com/Siyyane) (#15)! 社区图标适配批次，感谢 [@Siyyane](https://github.com/Siyyane)（#15）提交申请！
+
+- **新增 17 枚全新手绘社区图标适配 / Added 17 new hand-drawn community-requested custom icons**，全套现包含 **20,838** 枚独立图标、**64,402** 个组件与 **282** 个动态日历：
+  - **Issue #15（17 款）**：海马云电脑、红果独立版、联想云电脑、取件快码、网易云电脑、鸢梦画质助手、枳生天气、BiliPai、CyIME、DFRoot、JMComicX、Matter、Moonlight V+、MyGoolApk、OctoJet、Phantom、Piko
+
 ## v1.1.5 (2026-12-27)
 
 Massive community icon request batch — thanks to [@cabellcheng](https://github.com/cabellcheng) (#11), [@jose-source711](https://github.com/jose-source711) (#12), [@taizimoon-cmd](https://github.com/taizimoon-cmd) (#13), and [@yuanmigu93-cyber](https://github.com/yuanmigu93-cyber) (#14)! 大批量社区图标适配批次，感谢 [@cabellcheng](https://github.com/cabellcheng)（#11）、[@jose-source711](https://github.com/jose-source711)（#12）、[@taizimoon-cmd](https://github.com/taizimoon-cmd)（#13）与 [@yuanmigu93-cyber](https://github.com/yuanmigu93-cyber)（#14）提交申请！
