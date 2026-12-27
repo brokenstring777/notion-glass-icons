@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v1.1.5 (2026-12-27)
+
+Massive community icon request batch — thanks to [@cabellcheng](https://github.com/cabellcheng) (#11), [@jose-source711](https://github.com/jose-source711) (#12), [@taizimoon-cmd](https://github.com/taizimoon-cmd) (#13), and [@yuanmigu93-cyber](https://github.com/yuanmigu93-cyber) (#14)! 大批量社区图标适配批次，感谢 [@cabellcheng](https://github.com/cabellcheng)（#11）、[@jose-source711](https://github.com/jose-source711)（#12）、[@taizimoon-cmd](https://github.com/taizimoon-cmd)（#13）与 [@yuanmigu93-cyber](https://github.com/yuanmigu93-cyber)（#14）提交申请！
+
+- **新增 60 款社区申请应用适配（59 枚全新手绘图标 + 1 项现有图标变体精确映射）/ Added 60 community-requested apps (59 new hand-drawn custom icons + 1 dynamic-package mapping)**，全套现包含 **20,821** 个独立图标、**64,385** 个组件与 **282** 个动态日历：
+  - **Issue #11（5 款）**：二柄、掌阅、biubiu加速器、Jump、Olib
+  - **Issue #12（26 款）**：大师兄影视、大象、得间免费小说极速版、电影先生、毒舌电影、短剧之家、对讲机、光鸭云盘、简市场Pure、京东外卖、灵光、蚂蚁阿福、美团骑手、美团星火、密码键盘、暮光工具箱、暮光视频、奇妙工具箱、台铃智能、网飞猫（复用 `ncat_film`）、小豆、小美、小强阅读、星影、要知、一起看
+  - **Issue #13（26 款，其中蚂蚁阿福与 #12 同步适配）**：爱玛出行、北京保障房、北京燃气、北京人社、北京自来水、北排防汛3.0、北排e通、抖店、国聘、好轻、冀时办、京通、乐橙、蚂蚁阿福、全免小说、热成像相机、掌上12333、智听、中油智行、BiliSave、Hearmoon、JJ20、JJLin、Playback Mic、TRAE、UHikCamera
+  - **Issue #14（4 款）**：极光、派对之星、奇葩战斗家、香肠派对
+
 ## v1.1.4 (2026-12-25)
 
 Community icon request batch & GitHub Mobile App prefill fix — thanks to [@famwf](https://github.com/famwf) (#8) and [@cabellcheng](https://github.com/cabellcheng) (#9)! 社区图标适配批次与 GitHub 客户端预填修复，感谢 [@famwf](https://github.com/famwf)（#8）与 [@cabellcheng](https://github.com/cabellcheng)（#9）提交申请！
