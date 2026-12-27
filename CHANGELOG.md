@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v1.1.7 (2026-12-27)
+
+High-detail anime & character icon overhaul across the entire pack! 全套二次元与角色图标精细化重绘升级！
+
+- **29 枚二次元与人物角色图标全面精细重绘 / High-detail redraw of 29 anime & character icons**：摒弃此前较粗简的几何脸型，全部改用多层级变线宽（`4.0–7.0px`）精细发丝、睫毛与配饰纯矢量线稿，大幅提升方圆/圆形底板与 72px 桌面尺寸下的精致度与原画还原度：
+  - **近期社区角色（7 枚）**：鸢梦画质助手（`yuanmeng_gfx`）、枳生天气（`zhisheng_weather`）、BiliPai（`bilipai`）、JMComicX（`jmcomicx`）、Matter（`matter_kazusa`）、小豆（`xiaodou_ai`）、奇葩战斗家（`qipa_battle`）
+  - **历史 ACG / 游戏 / 工具角色（22 枚）**：bilimiao（`bilimiao`）、AcFun AC娘（`acfun_cn`）、漫画台（`manhuatai_cn`）、QQ飞车小橘子（`qq_speed_cn`）、火影忍者（`naruto_kihan`）、第五人格园丁（`identity_v`）、阴阳师神乐（`onmyoji_cn`）、SukiSU Ultra（`sukisu_ultra`）、恋与深空（`lysk_love`）、摸了个快（`molegekuai`）、HookForVIP（`hookforvip`）、取件婆婆（`qujian_popo`）、豆包无水印解析（`doubao_nowm`）、李跳跳（`li_tiaotiao_cn`），以及精细平滑矢量化升级的 PP猫（`ppcat`）、时代图书馆（`shidai_lib`）、曦语（`xiyu`）、腾讯动漫（`qq_comic_cn`）、可罗达42（`gogh`）、Anich（`anich`）、Laqoo（`laqoo`）、哔咔漫画（`picacg_girl`）
+
 ## v1.1.6 (2026-12-27)
 
 Community icon request batch — thanks to [@Siyyane](https://github.com/Siyyane) (#15)! 社区图标适配批次，感谢 [@Siyyane](https://github.com/Siyyane)（#15）提交申请！
