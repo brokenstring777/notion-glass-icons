@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v1.1.8 (2026-12-27)
+
+Bold, simplified anime & character icon polish (29 icons) — tuned for crisp legibility at normal phone desktop icon size! 29 枚二次元与人物角色图标粗线化与特征抽象精修，全面优化正常桌面尺寸清晰度！
+
+- **粗线宽统一与特征抽象简化 / Unified bold strokes (`6.0–8.0px`) & abstracted character design**：
+  - 保留并加粗 `yuanmeng_gfx`、`bilipai`、`xiaodou_ai`、`li_tiaotiao_cn`、`gogh`（可罗达42）与 `laqoo` 的清爽造型，彻底消除此前过细线条在正常桌面尺寸下发虚的问题；
+  - 将其余 23 枚二次元/角色图标（`zhisheng_weather`、`jmcomicx`、`matter_kazusa`、`qipa_battle`、`molegekuai`、`hookforvip`、`qujian_popo`、`bilimiao`、`acfun_cn`、`manhuatai_cn`、`qq_speed_cn`、`naruto_kihan`、`identity_v`、`onmyoji_cn`、`sukisu_ultra`、`doubao_nowm`、`lysk_love`、`ppcat`、`shidai_lib`、`xiyu`、`qq_comic_cn`、`anich`、`picacg_girl`）全面重绘为**提取关键特征、线条简练饱满、自然分缕刘海**的统一手绘风格，在方圆与圆形液态玻璃底板及 72px 桌面尺寸下均清晰可爱。
+
 ## v1.1.7 (2026-12-27)
 
 High-detail anime & character icon overhaul across the entire pack! 全套二次元与角色图标精细化重绘升级！
