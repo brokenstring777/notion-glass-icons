@@ -1,5 +1,12 @@
 # Changelog / 更新日志
 
+## v1.1.9 (2026-12-27)
+
+Curated anime & character icon selection — keeping the crispest bold redrawn versions while restoring classic originals where preferred! 二次元与角色图标精选定稿：保留最清晰耐看的 8 枚加粗抽象新版，并将其余 21 枚恢复为更受欢迎的原版风格。
+
+- **采用新版（8 枚）/ Adopted v1.1.8 bold-abstracted redesigns (8 icons)**：鸢梦画质助手（`yuanmeng_gfx`）、枳生天气（`zhisheng_weather`）、BiliPai（`bilipai`）、JMComicX（`jmcomicx`）、小豆（`xiaodou_ai`）、bilimiao（`bilimiao`）、可罗达42（`gogh`）、Laqoo（`laqoo`）
+- **回退原版（21 枚）/ Restored classic v1.1.6 designs (21 icons)**：Matter、奇葩战斗家、摸了个快、HookForVIP、取件婆婆、AcFun AC娘、漫画台、QQ飞车、火影忍者、第五人格、阴阳师、SukiSU Ultra、豆包无水印解析、恋与深空、李跳跳、PP猫、时代图书馆、曦语、腾讯动漫、Anich、哔咔漫画
+
 ## v1.1.8 (2026-12-27)
 
 Bold, simplified anime & character icon polish (29 icons) — tuned for crisp legibility at normal phone desktop icon size! 29 枚二次元与人物角色图标粗线化与特征抽象精修，全面优化正常桌面尺寸清晰度！
