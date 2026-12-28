@@ -301,6 +301,39 @@ public final class Strings {
     public static String reqBatchDialogCancelBtn() {
         return t("取消", "Cancel");
     }
+    public static String reqIconDialogTitle(int count, boolean largeBatch) {
+        if (largeBatch) {
+            return t("请附带原图标并粘贴正文（" + count + " 款应用）",
+                    "Attach Icons & Paste Body (" + count + " Apps)");
+        }
+        return t("提交前建议保存原图标（" + count + " 款应用）",
+                "Attach Original Icons (" + count + " Apps)");
+    }
+    public static String reqIconDialogBody(int count, boolean largeBatch) {
+        if (largeBatch) {
+            return t("GitHub 链接无法自动上传图片，且本次勾选数量超出链接长度限制：\n\n1. 全部 " + count + " 款应用的组件信息已复制到剪贴板；\n2. 点击下方「保存原图拼图并打开」可将所有原图标合成一张高清拼图保存到相册（Pictures/NotionIcons）；\n3. 打开 GitHub 后请先粘贴正文，再点击输入框下方的图片/附件按钮上传原图拼图，重绘会更精准！",
+                    "GitHub URLs cannot auto-attach images, and this batch exceeds the URL length limit:\n\n1. All " + count + " apps' details are already copied to your clipboard;\n2. Tap \"Save Icon Sheet & Open\" below to save a collage of all original icons to your Gallery (Pictures/NotionIcons);\n3. In GitHub, paste the text and tap the image/attachment button to upload the icon sheet so we can redraw them accurately!");
+        }
+        return t("GitHub 链接仅支持预填文字，无法自动上传应用原图标。\n\n点击下方「保存原图拼图并打开」会自动将这 " + count + " 款应用的原图标合成一张清晰拼图保存到相册（Pictures/NotionIcons），打开 GitHub 发帖页后点击输入框下方的图片/附件按钮上传该图即可！",
+                "GitHub issue links can only prefill text and cannot attach original app icons automatically.\n\nTap \"Save Icon Sheet & Open\" below to save a labeled collage of all " + count + " original icons to your Gallery (Pictures/NotionIcons), then tap the image/attachment button on the GitHub issue page to upload it!");
+    }
+    public static String reqIconDialogSaveAndOpenBtn() {
+        return t("保存原图拼图并打开 GitHub", "Save Icon Sheet & Open GitHub");
+    }
+    public static String reqIconDialogOpenOnlyBtn() {
+        return t("跳过原图，直接打开", "Open Without Image");
+    }
+    public static String reqSavingIconSheet() {
+        return t("正在生成原图标拼图...", "Generating original icons collage...");
+    }
+    public static String reqSavedIconSheetToast(String loc) {
+        return t("原图标拼图已保存至 " + loc + "，请在 GitHub 点击图片按钮上传",
+                "Icon sheet saved to " + loc + " — attach it on GitHub");
+    }
+    public static String reqSaveSheetFallbackToast() {
+        return t("无法写入相册，已打开 GitHub（可手动附截图或使用「导出 ZIP」）",
+                "Could not save to Gallery; opened GitHub (attach screenshots or use Export ZIP)");
+    }
     public static String reqExportingZip() {
         return t("正在生成原图与配置压缩包...", "Building request ZIP with 192px icons...");
     }

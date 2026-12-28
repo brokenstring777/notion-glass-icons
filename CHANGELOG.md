@@ -1,5 +1,16 @@
 # Changelog / 更新日志
 
+## v1.2.0 (2026-12-28)
+
+Community icon request batch + Companion App Original-Icon Upload Reminder & 1-Tap Icon Collage Export — thanks to [@Gymmy2564](https://github.com/Gymmy2564) (#16)! 社区图标适配批次 + 配套应用升级（提交申请前自动提醒上传原图标，并支持一键保存原图拼图到相册），感谢 [@Gymmy2564](https://github.com/Gymmy2564)（#16）提交申请！
+
+- **配套应用申请功能升级：原图标上传提醒与一键拼图保存 / Companion App Request Upgrade: Original-Icon Upload Reminder & 1-Tap Collage Export**：
+  - 点击 **GitHub 提交** 前自动弹出中英双语提醒弹窗，说明 GitHub 网页跳转链接无法自动附带图片，并提供 **「保存原图拼图并打开 GitHub / Save Icon Sheet & Open GitHub」** 一键操作：自动将所有勾选应用的真实原图标（附应用名与包名）合成高清拼图保存到相册 `Pictures/NotionIcons`，随后打开预填好 `Original Icons / 原图标（请上传）` 区块的 GitHub Issue 页面，方便直接选图上传；
+  - **导出 ZIP** 同步内嵌总览拼图 `icons_preview.png`（与 `icons/*.png` 单图共存），并同步更新仓库 Issue 模板上传指引。
+- **新增 43 款社区申请应用适配（38 枚全新手绘图标 + 5 项现有图标精确复用映射）/ Added 43 community-requested apps (38 new hand-drawn custom icons + 5 exact catalog mappings)**，全套现包含 **20,876** 枚独立图标、**64,445** 个组件与 **282** 个动态日历：
+  - **Issue #16 全新绘制（38 枚）**：中租移動生活、分期趣、台中通TCPASS、台灣虎航、台灣彩券、全支付、秀泰影城、易遊網、將來銀行、逗Pay、發票載具、統一精工、街口支付、雷霆戰機：集結、蒸氣天堂、監理服務、遠傳心生活、AFTEE、AstroBox、Bankee+、BitoPro、Cue、e點通、FLYGO、GigSky、HAPPY GO、iPASS MONEY、Kryoto、LINE Pay、MaiCoin、Peach、Pi 拍錢包、Richart、TMDb、uTagGo、Visit Japan Web、X half、zingala
+  - **Issue #16 精准复用（5 款）**：网飞猫（`ncat_film`）、momo購物（`momo`）、Morphe MicroG（`microg_settings`）、Music / Morphe Apple Music（`apple_music`）、Z-Library（`zlib`）
+
 ## v1.1.9 (2026-12-27)
 
 Curated anime & character icon selection — keeping the crispest bold redrawn versions while restoring classic originals where preferred! 二次元与角色图标精选定稿：保留最清晰耐看的 8 枚加粗抽象新版，并将其余 21 枚恢复为更受欢迎的原版风格。

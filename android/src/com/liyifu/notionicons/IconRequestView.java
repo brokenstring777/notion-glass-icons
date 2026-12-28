@@ -3,16 +3,25 @@ package com.liyifu.notionicons;
 import android.app.Dialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -36,6 +45,7 @@ import android.widget.Toast;
 import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.OutputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
@@ -538,7 +548,8 @@ public final class IconRequestView implements AppHost.TabPage {
         sb.append(buildComponentsBlock(selected));
         sb.append("\n```\n\n### Ready-to-paste `appfilter.xml`\n```xml\n");
         sb.append(buildAppfilterBlock(selected));
-        sb.append("\n```\n");
+        sb.append("\n```\n\n### Original Icons / 原图标（请上传）\n");
+        sb.append("<!-- 请点击下方图片/附件按钮，上传已保存的原图标拼图（Pictures/NotionIcons）或截图 -->\n");
         return sb.toString();
     }
 
@@ -547,14 +558,16 @@ public final class IconRequestView implements AppHost.TabPage {
         sb.append("### App name / 应用名称\n\n").append(appNamesStr).append("\n\n");
         sb.append("### Component(s) / 组件\n\n```text\n");
         sb.append(buildComponentsBlock(selected));
-        sb.append("\n```\n\nSubmitted from Notion Glass Icons v").append(BuildInfo.VERSION_NAME)
+        sb.append("\n```\n\n### Original Icons / 原图标（请上传）\n");
+        sb.append("<!-- 请点击下方图片/附件按钮，上传已保存的原图标拼图（Pictures/NotionIcons）或截图 -->\n\n");
+        sb.append("Submitted from Notion Glass Icons v").append(BuildInfo.VERSION_NAME)
                 .append(" (`").append(BuildInfo.ICON_SHAPE).append("`)\n");
         return sb.toString();
     }
 
     private void submitToGithub() {
-        List<PackIndex.InstalledApp> selected = getSelectedApps();
-        if (selected.isEmpty()) return;
+        final List<PackIndex.InstalledApp> selected = getSelectedApps();
+        if (selected.isEmpty() || exportingZip) return;
 
         StringBuilder appNames = new StringBuilder();
         int titleShown = Math.min(selected.size(), 3);
@@ -582,26 +595,30 @@ public final class IconRequestView implements AppHost.TabPage {
                 + "?labels=" + urlEnc("icon request")
                 + "&title=" + urlEnc(title);
 
-        // Tier 1: Full Markdown report (table + components + ready-to-paste appfilter.xml)
+        String targetUrl;
+        boolean isLargeBatch = false;
         String fullUrl = basePrefix + "&body=" + urlEnc(fullMarkdown);
         if (fullUrl.length() <= MAX_GITHUB_URL_LEN) {
-            host.openUrl(fullUrl);
-            return;
+            targetUrl = fullUrl;
+        } else {
+            String compactUrl = basePrefix + "&body=" + urlEnc(compactMarkdown);
+            if (compactUrl.length() <= MAX_GITHUB_URL_LEN) {
+                targetUrl = compactUrl;
+            } else {
+                copyRawText(fullMarkdown);
+                targetUrl = basePrefix;
+                isLargeBatch = true;
+            }
         }
 
-        // Tier 2: Compact Markdown (app names + ComponentInfo block, fits ~55-65 apps)
-        String compactUrl = basePrefix + "&body=" + urlEnc(compactMarkdown);
-        if (compactUrl.length() <= MAX_GITHUB_URL_LEN) {
-            host.openUrl(compactUrl);
-            return;
-        }
-
-        // Tier 3: Very large batch — copy full Markdown to clipboard and guide the user clearly
-        copyRawText(fullMarkdown);
-        showLargeBatchDialog(selected.size(), basePrefix);
+        // Always remind the user to attach original app icons and offer 1-tap collage export
+        showGithubSubmitDialog(selected, targetUrl, isLargeBatch);
     }
 
-    private void showLargeBatchDialog(int count, final String fallbackUrl) {
+    private void showGithubSubmitDialog(
+            final List<PackIndex.InstalledApp> selected,
+            final String githubUrl,
+            final boolean largeBatch) {
         if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
 
         final Dialog dialog = new Dialog(ctx);
@@ -612,29 +629,42 @@ public final class IconRequestView implements AppHost.TabPage {
 
         LinearLayout card = UiKit.makeGlassCard(ctx, 22, 20, 20);
 
-        TextView badge = UiKit.makePillBadge(ctx, "GitHub Issue", UiKit.INFO_BG, UiKit.INFO_FG);
+        TextView badge = UiKit.makePillBadge(ctx, "GitHub Issue · Original Icons", UiKit.INFO_BG, UiKit.INFO_FG);
         LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         bLp.bottomMargin = UiKit.dp(ctx, 10);
         card.addView(badge, bLp);
 
         TextView titleTv = new TextView(ctx);
-        titleTv.setText(Strings.reqBatchDialogTitle(count));
+        titleTv.setText(Strings.reqIconDialogTitle(selected.size(), largeBatch));
         titleTv.setTextColor(UiKit.TEXT_PRIMARY);
-        titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f);
+        titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16.5f);
         titleTv.setTypeface(Typeface.DEFAULT_BOLD);
         card.addView(titleTv);
 
         TextView bodyTv = new TextView(ctx);
-        bodyTv.setText(Strings.reqBatchDialogBody(count));
+        bodyTv.setText(Strings.reqIconDialogBody(selected.size(), largeBatch));
         bodyTv.setTextColor(UiKit.TEXT_SECONDARY);
         bodyTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
         bodyTv.setLineSpacing(UiKit.dpf(ctx, 3.5f), 1f);
-        bodyTv.setPadding(0, UiKit.dp(ctx, 10), 0, UiKit.dp(ctx, 18));
+        bodyTv.setPadding(0, UiKit.dp(ctx, 10), 0, UiKit.dp(ctx, 16));
         card.addView(bodyTv);
 
-        LinearLayout btnRow = new LinearLayout(ctx);
-        btnRow.setOrientation(LinearLayout.HORIZONTAL);
+        TextView btnSaveOpen = UiKit.makePrimaryButton(ctx, Strings.reqIconDialogSaveAndOpenBtn());
+        btnSaveOpen.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+                saveIconSheetAndOpenGithub(selected, githubUrl);
+            }
+        });
+        LinearLayout.LayoutParams primaryLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        primaryLp.bottomMargin = UiKit.dp(ctx, 8);
+        card.addView(btnSaveOpen, primaryLp);
+
+        LinearLayout subRow = new LinearLayout(ctx);
+        subRow.setOrientation(LinearLayout.HORIZONTAL);
 
         TextView btnCancel = UiKit.makeSecondaryButton(ctx, Strings.reqBatchDialogCancelBtn());
         btnCancel.setOnClickListener(new View.OnClickListener() {
@@ -643,23 +673,23 @@ public final class IconRequestView implements AppHost.TabPage {
                 dialog.dismiss();
             }
         });
-        btnRow.addView(btnCancel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.85f));
-        btnRow.addView(UiKit.makeHorizontalSpacer(ctx, 8));
+        subRow.addView(btnCancel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.8f));
+        subRow.addView(UiKit.makeHorizontalSpacer(ctx, 8));
 
-        TextView btnOpen = UiKit.makePrimaryButton(ctx, Strings.reqBatchDialogOpenBtn());
-        btnOpen.setOnClickListener(new View.OnClickListener() {
+        TextView btnOpenOnly = UiKit.makeSecondaryButton(ctx, Strings.reqIconDialogOpenOnlyBtn());
+        btnOpenOnly.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 dialog.dismiss();
-                host.openUrl(fallbackUrl);
+                host.openUrl(githubUrl);
             }
         });
-        btnRow.addView(btnOpen, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.25f));
-        card.addView(btnRow, new LinearLayout.LayoutParams(
+        subRow.addView(btnOpenOnly, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.3f));
+        card.addView(subRow, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         DisplayMetrics dm = ctx.getResources().getDisplayMetrics();
-        int dialogW = Math.min(UiKit.dp(ctx, 336), dm.widthPixels - UiKit.dp(ctx, 32));
+        int dialogW = Math.min(UiKit.dp(ctx, 344), dm.widthPixels - UiKit.dp(ctx, 32));
         ScrollView sv = new ScrollView(ctx);
         sv.setVerticalScrollBarEnabled(false);
         sv.addView(card, new ViewGroup.LayoutParams(dialogW, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -670,6 +700,188 @@ public final class IconRequestView implements AppHost.TabPage {
                 dialogW, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
         dialog.setContentView(wrapper);
         dialog.show();
+    }
+
+    private static Bitmap renderIconCollageBitmap(PackageManager pm, List<PackIndex.InstalledApp> selected) {
+        int count = selected.size();
+        if (count <= 0) return null;
+        int cols = count <= 4 ? count : (count <= 24 ? 4 : (count <= 48 ? 5 : 6));
+        int rows = (count + cols - 1) / cols;
+        int cellW = cols >= 6 ? 156 : 180;
+        int cellH = cols >= 6 ? 176 : 196;
+        int iconSz = cols >= 6 ? 96 : 112;
+        int pad = 20;
+        int headerH = 52;
+        int width = cols * cellW + pad * 2;
+        int height = headerH + rows * cellH + pad * 2;
+        // Cap max bitmap height defensively to avoid OOM on ultra-huge batches
+        if (height > 6400) {
+            int maxRows = Math.max(1, (6400 - headerH - pad * 2) / cellH);
+            rows = maxRows;
+            height = headerH + rows * cellH + pad * 2;
+        }
+        int drawCount = Math.min(count, rows * cols);
+
+        Bitmap out = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(out);
+        canvas.drawColor(0xFF161922);
+
+        Paint headerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        headerPaint.setColor(0xFFF2F5FA);
+        headerPaint.setTextSize(22f);
+        headerPaint.setTypeface(Typeface.DEFAULT_BOLD);
+        canvas.drawText("Notion Glass Icons · " + count + " Original Icons", pad, pad + 26, headerPaint);
+
+        Paint cardPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        cardPaint.setColor(0xFF232836);
+        Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        borderPaint.setStyle(Paint.Style.STROKE);
+        borderPaint.setColor(0x33FFFFFF);
+        borderPaint.setStrokeWidth(1.5f);
+
+        Paint labelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        labelPaint.setColor(0xFFECEFF6);
+        labelPaint.setTextSize(cols >= 6 ? 14f : 15.5f);
+        labelPaint.setTextAlign(Paint.Align.CENTER);
+
+        Paint pkgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        pkgPaint.setColor(0xFF9AA3B5);
+        pkgPaint.setTextSize(cols >= 6 ? 10.5f : 11.5f);
+        pkgPaint.setTypeface(Typeface.MONOSPACE);
+        pkgPaint.setTextAlign(Paint.Align.CENTER);
+
+        Paint bmpPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        RectF cardRect = new RectF();
+        Rect dstRect = new Rect();
+
+        for (int i = 0; i < drawCount; i++) {
+            PackIndex.InstalledApp app = selected.get(i);
+            int r = i / cols;
+            int c = i % cols;
+            int x0 = pad + c * cellW;
+            int y0 = headerH + pad + r * cellH;
+            cardRect.set(x0 + 6, y0 + 6, x0 + cellW - 6, y0 + cellH - 6);
+            canvas.drawRoundRect(cardRect, 16f, 16f, cardPaint);
+            canvas.drawRoundRect(cardRect, 16f, 16f, borderPaint);
+
+            Bitmap iconBmp = IconBitmapEngine.renderAppIcon192(pm, app.resolveInfo);
+            if (iconBmp != null) {
+                int ix = x0 + (cellW - iconSz) / 2;
+                int iy = y0 + 16;
+                dstRect.set(ix, iy, ix + iconSz, iy + iconSz);
+                canvas.drawBitmap(iconBmp, null, dstRect, bmpPaint);
+                iconBmp.recycle();
+            }
+
+            float cx = x0 + cellW * 0.5f;
+            float maxTextW = cellW - 20f;
+            String label = ellipsizeText(app.label != null ? app.label : "", labelPaint, maxTextW);
+            canvas.drawText(label, cx, y0 + 16 + iconSz + 24, labelPaint);
+
+            String pkg = ellipsizeText(app.packageName != null ? app.packageName : "", pkgPaint, maxTextW);
+            canvas.drawText(pkg, cx, y0 + 16 + iconSz + 44, pkgPaint);
+        }
+        return out;
+    }
+
+    private static String ellipsizeText(String s, Paint paint, float maxWidth) {
+        if (s == null || s.isEmpty()) return "";
+        if (paint.measureText(s) <= maxWidth) return s;
+        String ell = "…";
+        int lo = 0;
+        int hi = s.length();
+        while (lo < hi) {
+            int mid = (lo + hi + 1) / 2;
+            if (paint.measureText(s.substring(0, mid) + ell) <= maxWidth) {
+                lo = mid;
+            } else {
+                hi = mid - 1;
+            }
+        }
+        return lo > 0 ? s.substring(0, lo) + ell : ell;
+    }
+
+    private String saveCollageToGallery(Bitmap bmp) throws Exception {
+        String stamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date());
+        String fileName = "NotionIcons_Orig_" + stamp + ".png";
+        if (Build.VERSION.SDK_INT >= 29) {
+            ContentResolver cr = ctx.getContentResolver();
+            ContentValues cv = new ContentValues();
+            cv.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
+            cv.put(MediaStore.MediaColumns.MIME_TYPE, "image/png");
+            cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/NotionIcons");
+            cv.put(MediaStore.MediaColumns.IS_PENDING, 1);
+            Uri uri = cr.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
+            if (uri == null) {
+                throw new Exception("MediaStore insert returned null");
+            }
+            try (OutputStream os = cr.openOutputStream(uri)) {
+                if (os == null) throw new Exception("Failed to open output stream");
+                bmp.compress(Bitmap.CompressFormat.PNG, 100, os);
+            }
+            ContentValues done = new ContentValues();
+            done.put(MediaStore.MediaColumns.IS_PENDING, 0);
+            cr.update(uri, done, null, null);
+            return "Pictures/NotionIcons/" + fileName;
+        }
+        // API 26-28 fallback: save to public Pictures/NotionIcons if writable, else fail cleanly
+        File dir = new File(Environment.getExternalStoragePublicDirectory(
+                Environment.DIRECTORY_PICTURES), "NotionIcons");
+        if (!dir.exists()) {
+            //noinspection ResultOfMethodCallIgnored
+            dir.mkdirs();
+        }
+        File outFile = new File(dir, fileName);
+        try (FileOutputStream fos = new FileOutputStream(outFile)) {
+            bmp.compress(Bitmap.CompressFormat.PNG, 100, fos);
+        }
+        return "Pictures/NotionIcons/" + fileName;
+    }
+
+    private void saveIconSheetAndOpenGithub(
+            final List<PackIndex.InstalledApp> selected,
+            final String githubUrl) {
+        if (exportingZip || exportExecutor.isShutdown()) return;
+        exportingZip = true;
+        updateSelectionBar();
+        Toast.makeText(ctx, Strings.reqSavingIconSheet(), Toast.LENGTH_SHORT).show();
+
+        final PackageManager pm = ctx.getPackageManager();
+        exportExecutor.execute(new Runnable() {
+            @Override
+            public void run() {
+                String savedPath = null;
+                try {
+                    Bitmap collage = renderIconCollageBitmap(pm, selected);
+                    if (collage != null) {
+                        try {
+                            savedPath = saveCollageToGallery(collage);
+                        } finally {
+                            collage.recycle();
+                        }
+                    }
+                } catch (Throwable ignored) {
+                    savedPath = null;
+                }
+                final String finalLoc = savedPath;
+                mainHandler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        exportingZip = false;
+                        updateSelectionBar();
+                        if (host.getActivity().isFinishing() || host.getActivity().isDestroyed()) return;
+                        if (finalLoc != null) {
+                            Toast.makeText(ctx, Strings.reqSavedIconSheetToast("Pictures/NotionIcons"),
+                                    Toast.LENGTH_LONG).show();
+                        } else {
+                            Toast.makeText(ctx, Strings.reqSaveSheetFallbackToast(),
+                                    Toast.LENGTH_LONG).show();
+                        }
+                        host.openUrl(githubUrl);
+                    }
+                });
+            }
+        });
     }
 
     private static String urlEnc(String s) {
@@ -730,6 +942,17 @@ public final class IconRequestView implements AppHost.TabPage {
                         zos.putNextEntry(new ZipEntry("appfilter_request.xml"));
                         zos.write(appfilter.getBytes(StandardCharsets.UTF_8));
                         zos.closeEntry();
+
+                        Bitmap previewCollage = renderIconCollageBitmap(pm, selected);
+                        if (previewCollage != null) {
+                            try {
+                                zos.putNextEntry(new ZipEntry("icons_preview.png"));
+                                previewCollage.compress(Bitmap.CompressFormat.PNG, 100, zos);
+                                zos.closeEntry();
+                            } finally {
+                                previewCollage.recycle();
+                            }
+                        }
 
                         Set<String> usedNames = new HashSet<String>();
                         for (int i = 0; i < selected.size(); i++) {
