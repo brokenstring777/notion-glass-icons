@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v1.2.1 (2026-12-29)
+
+Community icon request batch — thanks to [@jose-source711](https://github.com/jose-source711) (#17)! 社区图标适配批次，感谢 [@jose-source711](https://github.com/jose-source711)（#17）提交申请！
+
+- **新增 22 款社区申请应用适配（21 枚全新手绘图标 + 1 项现有图标精确复用映射）/ Added 22 community-requested apps (21 new hand-drawn custom icons + 1 exact catalog mapping)**，全套现包含 **20,897** 枚独立图标、**64,467** 个组件与 **282** 个动态日历：
+  - **Issue #17 全新绘制（21 枚）**：八门神器、斌哥游戏宝盒、老木游戏社区、联通智家、轻小说文库（Flutter）、推书君、我爱卡、Altare、APKFx、GalNook、Ghost Downloader、HamHub、Linglass、Marco Movie、MyDouyin TV、OGM、QQ音乐简洁版、Today、VidHub、YY、ZYMusic
+  - **Issue #17 精准复用（1 款）**：BlockAds CN（`blockads`）
+
 ## v1.2.0 (2026-12-28)
 
 Community icon request batch + Companion App Original-Icon Upload Reminder & 1-Tap Icon Collage Export — thanks to [@Gymmy2564](https://github.com/Gymmy2564) (#16)! 社区图标适配批次 + 配套应用升级（提交申请前自动提醒上传原图标，并支持一键保存原图拼图到相册），感谢 [@Gymmy2564](https://github.com/Gymmy2564)（#16）提交申请！
