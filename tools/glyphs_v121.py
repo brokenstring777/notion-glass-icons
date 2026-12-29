@@ -72,27 +72,32 @@ I = {
         GR(-45, 96, 108, R(64, 94, 64, 28, 14, 8.5)),
     ],
 
-    # 5. 轻小说文库 (org.mewx.wenku8_flutter): flowing anime girl profile w/ sweeping bangs, braid & hairpin
+    # 5. 轻小说文库 (org.mewx.wenku8_flutter): clean simplified 3/4 side-profile matching official Wenku8 silhouette
     "wenku8_flutter": [
-        # Soft flowing anime hair crown with open tapered side locks (never closed helmet)
-        P(
-            "M44 128 C34 102 40 66 62 46 C84 28 118 30 136 52 "
-            "C148 66 150 86 142 104",
-            7.8,
-        ),
-        # Soft chin & jaw profile
-        P("M60 104 C62 126 78 140 96 140 C112 140 122 130 126 116", 7.4),
-        # Graceful side-swept bangs curving left-down
-        P("M86 44 C74 66 60 84 46 98", 7.4),
-        P("M104 46 C94 72 80 90 66 102", 7.4),
-        P("M118 54 C122 74 120 92 114 108", 7.0),
-        # Calm closed-eye curve
-        P("M80 108 Q90 116 100 108", 7.0),
-        # Sleek 3-link braided ponytail cascading down right
-        P("M134 102 C146 110 144 124 132 130 C142 136 140 148 128 154 L120 164", 7.6),
-        P("M126 118 C118 124 120 134 130 138 C120 144 120 152 126 158", 7.0),
-        # Crisp small X-hairpin at upper-right
-        P("M120 62 L134 72 M132 60 L122 74", 6.8),
+        # Crown sweeping from outer-left airy wisp around top to bookmark hairclip
+        P("M28 112 C22 86 36 52 62 32 C84 16 116 18 136 38 C142 44 146 50 148 56", 7.2),
+        # Second outer-left hair lock sweeping down & curling softly inward
+        P("M48 140 C32 122 34 94 48 68", 6.8),
+        # Inner cheek-framing hair crescent curling gracefully under cheek
+        P("M72 146 C50 142 46 118 54 90 C60 72 70 60 78 52", 6.6),
+        # Two clean sweeping bangs parting over forehead
+        P("M94 64 C90 88 78 104 64 112", 6.4),
+        P("M94 64 C104 80 116 90 124 102", 6.4),
+        # Right outer hair lock continuing below bookmark clip down to braid
+        P("M148 76 C160 86 162 98 154 108", 7.0),
+        # Delicate tilted 3/4 cheek & pointed chin
+        P("M68 112 C74 128 86 138 98 142 C112 136 124 124 128 108", 6.8),
+        # Graceful angled closed eye + cleanly separated delicate brow
+        P("M93 111 C100 113 108 111 114 105", 6.8),
+        P("M87 95 Q95 92 104 93", 5.5),
+        # Cute ear behind right jaw
+        P("M126 92 C136 88 144 96 140 108 C137 114 130 116 126 112", 6.2),
+        # Iconic notched rectangular bookmark hair clip sitting cleanly on right hair
+        P("M124 58 L140 50 L149 72 L139 70 L132 80 Z", 6.2),
+        # Clean 3-tier diagonal braided ponytail + notched ribbon tail
+        P("M146 100 C156 108 156 120 146 126 C154 134 148 146 134 150 C138 156 134 164 124 166 L112 176 L116 156", 6.8),
+        P("M130 116 C122 124 120 134 124 142 C114 146 112 156 118 162", 6.4),
+        P("M126 130 L146 126 M122 144 L136 150", 6.0),
     ],
 
     # 6. 推书君 (com.tsj.pushbook): fresh overlapping twin curved leaves sprouting from a stem

@@ -1,5 +1,9 @@
 # Changelog / 更新日志
 
+## v1.2.2 (2026-12-29)
+
+Icon polish — redrawn Wenku8 (`轻小说文库`) with a crisp, hair-simplified 3/4 side-profile silhouette! 图标精修：重绘「轻小说文库（`wenku8_flutter`）」图标，采用与原图一致的优雅 3/4 侧脸轮廓并精简发丝线条，在方圆/圆形底板及 72px 桌面尺寸下更清晰耐看。
+
 ## v1.2.1 (2026-12-29)
 
 Community icon request batch — thanks to [@jose-source711](https://github.com/jose-source711) (#17)! 社区图标适配批次，感谢 [@jose-source711](https://github.com/jose-source711)（#17）提交申请！
